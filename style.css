@@ -1,0 +1,165 @@
+:root {
+  --pvf: 900px;
+  --pv1i: min(220px, calc(100vw - 88px));
+  --pv1h: min(160px, calc((100vw - 88px) * 0.7272727));
+  --pv27: 50;
+  --pv12: 350ms;
+  --pvu: cubic-bezier(0.22, 1, 0.36, 1);
+  --pv13: 450ms;
+  --pvv: 350ms;
+  --pvw: cubic-bezier(0.22, 1, 0.36, 1);
+  --pvl: cubic-bezier(0.34, 1.25, 0.64, 1);
+  --pvb: 0.3;
+  --pv1j: 0deg;
+  --pv1k: 0deg;
+  --pv29: 70px;
+  --pro-surface-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.06),
+    0 2px 6px rgba(0, 0, 0, 0.05),
+    0 4px 42px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+  background: #000000;
+}
+
+body {
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.demo {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.component-shell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(296px, calc(100vw - 32px));
+  height: 260px;
+  border-radius: 16px;
+  background: #141414;
+  overflow: visible;
+}
+
+.pv1u {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  perspective: var(--pvf);
+}
+
+.pv1g {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+
+.pv28.is-bending {
+  background: transparent;
+}
+
+.pv28.is-bending .pv2i {
+  visibility: hidden;
+}
+
+.pv28.is-bending .pv1g {
+  display: block;
+}
+
+.pv28 {
+  appearance: none;
+  position: relative;
+  width: var(--pv1i);
+  height: var(--pv1h);
+  padding: 0;
+  border: 0;
+  border-radius: 32px;
+  overflow: visible;
+  cursor: pointer;
+  background: #eeeeef;
+  box-shadow: var(--pro-surface-shadow);
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center;
+  scale: var(--pvb);
+  transform: rotateX(0deg) rotateY(0deg) translateZ(0);
+  will-change: scale, transform;
+  transition:
+    scale var(--pvv) var(--pvl),
+    border-radius var(--pvv) var(--pvl);
+}
+
+.pv28.is-open {
+  border-radius: 16px;
+  scale: 1;
+  transition:
+    scale var(--pv13) var(--pvw),
+    border-radius var(--pv13) var(--pvw);
+  animation: pv2a var(--pv13) var(--pvw) both;
+}
+
+.pv28.is-closing {
+  animation: pv1s var(--pvv) var(--pvl) both;
+}
+
+.pv28 .pv2i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.pv28:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 5px;
+}
+
+@keyframes pv2a {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) translateZ(calc(var(--pv29) * -1));
+  }
+  45% {
+    transform: rotateX(var(--pv1j)) rotateY(var(--pv1k)) translateZ(calc(var(--pv29) * -0.4));
+  }
+  100% {
+    transform: rotateX(0deg) rotateY(0deg) translateZ(0);
+  }
+}
+
+@keyframes pv1s {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) translateZ(0);
+  }
+  45% {
+    transform: rotateX(calc(var(--pv1j) * -0.45)) rotateY(calc(var(--pv1k) * -0.45)) translateZ(calc(var(--pv29) * -0.4));
+  }
+  100% {
+    transform: rotateX(0deg) rotateY(0deg) translateZ(0);
+  }
+}
+
+@media (max-width: 320px) {
+  :root {
+    --pv1i: calc(100vw - 88px);
+    --pv1h: calc((100vw - 88px) * 0.7272727);
+  }
+}
